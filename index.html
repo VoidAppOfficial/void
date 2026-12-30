@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-+hpRYIf9rIDKFqyf67M0ORHCNNRHQtJHPQl4IIGNUDc='; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-B5Ukou+n3k8P0Sk7JE+IKKYfbu+UVJu6o/LZyxu5u+A='; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101112">
   <meta name="description" content="Make your Windows desktop yours with VOID — customizable wallpapers, widgets, music displays and desktop presets.">
+  <link rel="canonical" href="https://voidappofficial.github.io/void/">
+  <meta property="og:url" content="https://voidappofficial.github.io/void/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="VOID — Your desktop. Without limits.">
   <meta property="og:description" content="A new way to personalize your Windows desktop. Discover VOID.">
@@ -144,6 +146,13 @@
     @media(max-width:360px){.wrap{width:calc(100% - 28px)}.actions .button{width:100%}.feature{padding:13px}.desktop-top{padding:10px 9px}.widgets{padding:10px;gap:8px}.desk-card{padding:7px}.desk-card strong{font-size:12px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
     @media print{body{background:white;color:black}.nav,.hero-art,.strip,.showcase,.download-package .button,.footer-main{display:none}.feature,.download-card,.download-package{background:white;border-color:#aaa}.wrap{width:100%}p,.micro,.caption,.eyebrow,.fine,.legal p{color:#333}.section,.hero,.download-area,.faq{padding:24px 0}.hero h1 span,.step{color:#333}}
+    .top{background:#101112e8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+    html{scroll-padding-top:100px}
+    .hero{position:relative;isolation:isolate}.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 45%,#b0d67a12,transparent 65%)}
+    .screen{box-shadow:0 24px 65px #0008,0 0 45px #dcfb8b0b}.feature,.look{transition:background .2s,transform .2s,border-color .2s}.feature:hover{background:#222622}.look:hover{transform:translateY(-4px);border-color:#87966d}
+    .community{margin:0 0 70px;padding:38px;border:1px solid #45445e;border-radius:12px;background:radial-gradient(ellipse at 95% 10%,#34304f,#191a20 65%);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}.community h2{margin:12px 0}.community p{max-width:510px}.community-actions{display:flex;flex-direction:column;gap:10px}.discord-button{background:#5865f2;color:white}.discord-button:hover{background:#6975ff}
+    @media(max-width:680px){.community{grid-template-columns:1fr;padding:24px;margin-bottom:46px}.community h2{font-size:36px}.hero .actions .button{flex:1 1 170px}.top{position:static}html{scroll-padding-top:25px}}
+    @media(prefers-reduced-motion:reduce){.feature,.look{transition:none}.look:hover{transform:none}}
   </style>
 </head>
 <body>
@@ -152,7 +161,7 @@
     <div class="wrap nav">
       <a class="brand" href="#main" aria-label="VOID home"><span class="mark" aria-hidden="true"></span>VOID</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a><a href="#setups">Setups</a><a href="#faq">FAQ</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Support</a>
+        <a href="#features">Features</a><a href="#setups">Setups</a><a href="#faq">FAQ</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Support</a>
       </nav>
       <a class="button button-primary small-button" href="#download">Get VOID <span aria-hidden="true">↗</span></a>
     </div>
@@ -166,9 +175,9 @@
           <p class="lead">Make your PC feel like yours. Build a personalized desktop with wallpapers, widgets, music displays and thoughtfully designed setups.</p>
           <div class="actions">
             <a class="button button-primary" href="#download">Download for Windows <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="#features">Explore features <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="micro">Free to download · Optional donations</p>
+          <p class="micro">Version 1.5.0 · Free to download · Optional donations</p>
         </div>
         <div class="hero-art">
           <div class="screen" aria-hidden="true">
@@ -217,8 +226,7 @@
         <div class="download-card">
           <div><div class="eyebrow">Get started</div><h2 id="download-title">Make it yours.</h2><p class="description">Download VOID for Windows and discover a more personal desktop. No website registration or payment is required.</p></div>
           <div class="download-package">
-            <div class="package-title"><span class="package-icon" aria-hidden="true">↓</span><div><strong>VOID for Windows</strong><small>Version 1.5.0 · Setup ZIP</small></div></div>
-            <!-- RELEASE CONFIGURATION: replace the next href with your actual public GitHub Releases asset URL, preferably a versioned HTTPS URL. Or place the named ZIP alongside this index.html. Update the version label and filename before publishing. Do not publish until the link and installer have been verified. -->
+            <div class="package-title"><span class="package-icon" aria-hidden="true">↓</span><div><strong>VOID for Windows</strong><small>Version 1.5.0 · Setup ZIP · 186 MB</small></div></div>
             <a class="button button-primary" href="https://github.com/VoidAppOfficial/void/releases/latest/download/VOID-1.5.0-setup.zip">Download installer <span class="arrow" aria-hidden="true">↓</span></a>
             <p>Get the package only from VOID's official distribution page. Check the publisher and release details before running downloaded software.</p>
           </div>
@@ -229,8 +237,12 @@
           <div><strong><span class="step">03</span>Install &amp; personalize</strong><p>Run the included installer and follow its setup instructions.</p></div>
         </div>
       </section>
+      <section class="community" aria-labelledby="community-title">
+        <div><div class="eyebrow">The VOID community</div><h2 id="community-title">Make it yours. Share it.</h2><p>Show off your desktop, discover new setups, get help and share feedback directly with the developer.</p></div>
+        <div class="community-actions"><a class="button discord-button" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join the Discord ↗</a><a class="button button-outline" href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">Watch on YouTube ↗</a></div>
+      </section>
       <section class="faq" id="faq" aria-labelledby="faq-title">
-        <div><h2 id="faq-title">Good to know.</h2><p>Questions or feedback? <a class="inline-link" href="mailto:adssssdf4@gmail.com">Contact VOID Software</a>.</p></div>
+        <div><h2 id="faq-title">Good to know.</h2><p>Questions or feedback? <a class="inline-link" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join Discord</a> or <a class="inline-link" href="mailto:adssssdf4@gmail.com">Contact VOID Software</a>.</p></div>
         <div class="faq-list">
           <details><summary>Is VOID free?</summary><p>VOID is offered as a free download. Donations through <a class="inline-link" href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a> are optional.</p></details>
           <details><summary>Does this website require an account?</summary><p>No. There are no website registrations, sign-in forms or payment fields. External services you choose to visit have their own terms.</p></details>
@@ -246,7 +258,7 @@
     <div class="wrap">
       <div class="footer-main">
         <div><a class="brand" href="#main" aria-label="VOID home"><span class="mark" aria-hidden="true"></span>VOID</a><p>Your desktop. Without limits.</p></div>
-        <nav class="foot-links" aria-label="Footer navigation"><a href="#download">Download</a><a href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">YouTube</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Donate</a><a href="mailto:adssssdf4@gmail.com">Contact</a><a href="#privacy">Privacy</a></nav>
+        <nav class="foot-links" aria-label="Footer navigation"><a href="#download">Download</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://github.com/VoidAppOfficial/void/releases/latest" rel="noreferrer">Releases</a><a href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">YouTube</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Donate</a><a href="mailto:adssssdf4@gmail.com">Contact</a><a href="#privacy">Privacy</a></nav>
       </div>
       <div class="legal">
         <section id="privacy"><h3>Website privacy</h3><p>This page does not use tracking scripts, analytics, cookies, account forms or browser storage. GitHub Pages and services linked from this page may process technical or other data under their own privacy policies. If you email support, your message and email address are received by the email provider and VOID Software. See the application privacy policy for information about the installed app.</p></section>
