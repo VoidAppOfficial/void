@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-8isAAajos5AemdsyOKyxmZB3snpPazYwtfuIO1GESKM='; img-src 'self' data:; media-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ocFODtRHDdxTcm+VvvqHaZQFGF5SJk3oHUZBvhUVzYg=' https://static.cloudflareinsights.com/beacon.min.js; style-src 'sha256-8isAAajos5AemdsyOKyxmZB3snpPazYwtfuIO1GESKM='; img-src 'self' data:; media-src 'self'; font-src 'none'; connect-src https://api.github.com/repos/VoidAppOfficial/void/releases https://cloudflareinsights.com/cdn-cgi/rum; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer">
+  <meta name="referrer" content="strict-origin">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101011">
   <meta name="description" content="VOID is a free Windows app with live wallpapers, widgets, cursors, an AFK screen and desktop tools.">
@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px}foote
     <div class="hero">
       <h1>A desktop you want to look at.</h1>
       <p>VOID puts moving wallpapers, widgets and your music behind your icons. Pick a finished setup, or build your own.</p>
-      <div class="btns"><a class="btn" href="https://github.com/VoidAppOfficial/void/releases/download/v1.6.0/VOID-1.6.0-setup.zip">Download VOID 1.6.0</a><a class="btn q" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join the Discord</a><span class="small">Free. Windows 10 and 11, 64-bit. 299 MB.</span></div>
+      <div class="btns"><a class="btn" href="https://github.com/VoidAppOfficial/void/releases/download/v1.6.0/VOID-1.6.0-setup.zip">Download VOID 1.6.0</a><a class="btn q" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join the Discord</a><span class="small">Free. Windows 10 and 11, 64-bit. 299 MB.<span class="count"></span></span></div>
       <figure>
         <div class="film"><video src="hero.mp4" poster="hero.webp" width="1280" height="720" autoplay muted loop playsinline aria-label="The Night Run setup: a wet sports car, neon streets and city lights, with a clock and music controls"></video><img src="hero.webp" width="1280" height="720" alt="The Night Run setup"></div>
         <figcaption>Night Run, one of the four new edits. Photos by Mattia Righetti, Emre Karatas, Neal Kharawala, JINDONG H and Piotr Chrobot.</figcaption>
@@ -73,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px}foote
       </div>
     </section>
     <section id="download" class="two">
-      <div><h2>Download</h2><p>Version 1.6.0, setup ZIP, 299 MB.</p></div>
+      <div><h2>Download</h2><p>Version 1.6.0, setup ZIP, 299 MB.<span class="count"></span></p></div>
       <div>
         <a class="btn" href="https://github.com/VoidAppOfficial/void/releases/download/v1.6.0/VOID-1.6.0-setup.zip">Download the setup</a>
         <ol><li>Extract the ZIP.</li><li>Open <b>VOID Setup</b> and choose a look. No administrator rights needed.</li><li>Updating? Run the new setup over the old one. Your setups stay.</li></ol>
@@ -94,8 +94,21 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px}foote
   </main>
   <footer><div class="w">
     <nav><a href="https://github.com/VoidAppOfficial/void/releases" rel="noreferrer">Releases</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">YouTube</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a><a href="mailto:adssssdf4@gmail.com">Contact</a></nav>
-    <p id="privacy">This page has no scripts, cookies or analytics. GitHub hosts it and may process technical data under its own privacy policy. If you write an e-mail, it is only used to answer you.</p>
+    <p id="privacy">This page sets no cookies and has no ads. It uses <a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare Web Analytics</a> to count visits. It records the page, the site you came from, your country, browser, system and type of device, and how fast the page loaded. Cloudflare says it uses no cookies or browser storage and does not fingerprint visitors. An ad blocker stops it, and the page works the same without it. The download count comes from GitHub, so your browser asks GitHub for it. GitHub hosts this page. Like any web host, GitHub and Cloudflare receive your IP address when your browser connects, under their own privacy policies. This is only about the website; the VOID app does not use Cloudflare. If you write an e-mail, it is only used to answer you.</p>
     <p id="copyright">Copyright © 2026 VOID Software. Photos and videos are public domain or CC0; the full list of credits is in the app under About. Car names and badges belong to their makers. NASA, NOAA and the photographers do not endorse VOID. VOID is not affiliated with Microsoft.</p>
   </div></footer>
+  <script>
+    // Adds up the downloads of the VOID setup files on GitHub. Nothing is shown if GitHub does not answer.
+    fetch('https://api.github.com/repos/VoidAppOfficial/void/releases?per_page=100', { credentials: 'omit' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(releases => {
+        const setups = releases.flatMap(r => r.assets).filter(a => /^VOID-\d+\.\d+\.\d+-setup\.zip$/i.test(a.name));
+        const total = setups.reduce((n, a) => n + a.download_count, 0);
+        if (!(total > 0)) return;
+        for (const el of document.querySelectorAll('.count')) el.textContent = ' ' + total.toLocaleString('en') + (total === 1 ? '\u00a0download.' : '\u00a0downloads.');
+      })
+      .catch(() => {});
+  </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bed6baa486754205b34fd39c087e45b0"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
