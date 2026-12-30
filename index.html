@@ -2,270 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-B5Ukou+n3k8P0Sk7JE+IKKYfbu+UVJu6o/LZyxu5u+A='; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-8isAAajos5AemdsyOKyxmZB3snpPazYwtfuIO1GESKM='; img-src 'self' data:; media-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#101112">
-  <meta name="description" content="Make your Windows desktop yours with VOID — customizable wallpapers, widgets, music displays and desktop presets.">
+  <meta name="theme-color" content="#101011">
+  <meta name="description" content="VOID is a free Windows app with live wallpapers, widgets, cursors, an AFK screen and desktop tools.">
   <link rel="canonical" href="https://voidappofficial.github.io/void/">
   <meta property="og:url" content="https://voidappofficial.github.io/void/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="VOID — Your desktop. Without limits.">
-  <meta property="og:description" content="A new way to personalize your Windows desktop. Discover VOID.">
-  <title>VOID — Your desktop. Without limits.</title>
+  <meta property="og:title" content="VOID for Windows">
+  <meta property="og:description" content="Live wallpapers, widgets, cursors and an AFK screen for your desktop. Free.">
+  <meta property="og:image" content="https://voidappofficial.github.io/void/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>VOID for Windows</title>
   <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAgklEQVR42mMUEBRioCVgYqAxGLVg4C1gQeaceVWJqcJErB2/Efh10TeIsDoWqwOJ9zTdI5kkTxATZwORTIn0BJFJbrjmZIKhRHyWHLggwuMJkkoUmvuAEX+Vib+cIKZAHPYVDsHKgKCaQRBE+B1I0IuDI5JxOZOYGBrojDba8KKDBQB+Syy/OYLYpQAAAABJRU5ErkJggg==">
-  <style>
-    :root{color-scheme:dark;--bg:#101112;--panel:#17191b;--surface:#1e2022;--ink:#f3f3ef;--muted:#a4a7aa;--line:#343638;--accent:#dcfb8b;--max:1200px;font-family:Inter,"Segoe UI",Arial,sans-serif;font-synthesis:none}
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:25px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-    p,h1,h2,h3{margin:0}
-    p{color:var(--muted)}
-    .wrap{width:min(var(--max),calc(100% - 88px));margin-inline:auto}
-    .skip{position:absolute;left:20px;top:10px;z-index:20;transform:translateY(-160%);background:var(--accent);color:#111;padding:10px 16px}
-    .skip:focus{transform:none}
-    .top{border-bottom:1px solid var(--line)}
-    .nav{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:24px}
-    .brand{display:inline-flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.21em;font-size:20px;line-height:1}
-    .mark{display:inline-block;width:29px;height:26px;position:relative;flex:none;overflow:hidden}
-    .mark::before,.mark::after{content:"";position:absolute;left:7px;top:0;width:8px;height:27px;background:currentColor;transform:skew(29deg)}
-    .mark::after{left:18px;transform:skew(-29deg)}
-    .nav-links{display:flex;gap:27px;align-items:center;font-size:13px;color:var(--muted);font-weight:550}
-    .nav-links a:hover,.footer a:hover,.inline-link:hover{color:var(--accent)}
-    .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 21px;border:1px solid transparent;border-radius:7px;font-size:14px;font-weight:700;line-height:1.25;transition:background .18s,border .18s,transform .18s;cursor:pointer}
-    .button:hover{transform:translateY(-2px)}
-    .button-primary{background:var(--accent);color:#151a0d}
-    .button-primary:hover{background:#eeffb9}
-    .button-outline{border-color:#515456;background:transparent;color:var(--ink)}
-    .button-outline:hover{border-color:var(--ink)}
-    .small-button{min-height:38px;padding-inline:15px;font-size:12px}
-    .arrow{font-size:19px;line-height:1;font-weight:500}
-    .micro{font-size:12px;color:var(--muted)}
-    .eyebrow{font:600 11px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-    .hero{padding:93px 0 84px;display:grid;grid-template-columns:.96fr 1.16fr;gap:50px;align-items:center}
-    .hero h1{font-size:clamp(48px,5.8vw,82px);letter-spacing:-.075em;line-height:.99;font-weight:660;margin:20px 0 24px}
-    .hero h1 span{color:var(--accent)}
-    .hero .lead{font-size:17px;line-height:1.65;max-width:440px}
-    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 14px}
-    .hero-art{min-width:0;position:relative}
-    .screen{border:1px solid #44484a;background:#111316;border-radius:11px;padding:8px;box-shadow:0 30px 80px -50px #000}
-    .desktop{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.46;background:#141a23;border-radius:5px;display:flex;flex-direction:column;color:white}
-    .desktop::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 60% 90%,#566570 0,transparent 48%),linear-gradient(145deg,#0d1018,#263542 70%,#50666d)}
-    .desktop::after{content:"";position:absolute;z-index:-1;width:78%;aspect-ratio:1;bottom:-47%;left:25%;border:1px solid #93a1a8;border-radius:50%;box-shadow:inset 20px 25px 60px #6f7e863d,0 0 0 24px #ffffff09,0 0 0 65px #ffffff06,0 0 0 105px #ffffff03;background:radial-gradient(circle at 34% 19%,#72888d,#28343e 35%,#111923 76%)}
-    .desktop-top{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;font-size:9px;letter-spacing:.08em;color:#c3ced0}
-    .desktop-top .mini-brand{font-weight:800;letter-spacing:.25em;color:#e8eded}
-    .widgets{padding:clamp(14px,3vw,38px);display:grid;grid-template-columns:1.2fr .8fr;gap:15px;align-items:start;flex:1}
-    .clock .time{font-size:clamp(30px,5.4vw,70px);letter-spacing:-.07em;line-height:1.1;font-weight:280;font-variant-numeric:tabular-nums}
-    .clock .date{font-size:10px;color:#e4e8e8;letter-spacing:.09em;margin-top:4px}
-    .desk-card{border:1px solid #ffffff29;background:#11171db5;backdrop-filter:blur(12px);border-radius:10px;padding:14px;max-width:180px;margin-left:auto;width:100%}
-    .desk-card .mini-label,.music .mini-label{font-size:9px;letter-spacing:.13em;color:#bec6ca}
-    .desk-card strong{display:block;font-size:15px;font-weight:600;margin-top:8px}
-    .desk-card .calendar{font-size:10px;color:#c9d2d5;margin-top:3px}
-    .desk-card .bar{height:3px;border-radius:3px;background:#cdd8da25;margin:13px 0 2px;overflow:hidden}
-    .desk-card .bar::before{content:"";display:block;height:100%;width:66%;background:#dcfb8b}
-    .music{position:absolute;left:23px;bottom:42px;width:min(53%,230px);background:#10161cbf;border:1px solid #ffffff29;border-radius:10px;padding:12px;display:grid;grid-template-columns:41px 1fr;gap:10px;align-items:center}
-    .cover{width:41px;height:41px;border-radius:5px;background:repeating-radial-gradient(circle at 20% 80%,#d9e6e6 0px,#d9e6e6 1px,#748f9b 2px,#21313d 6px);border:1px solid #bdc8d047}
-    .music strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .wave{height:16px;display:flex;align-items:center;gap:3px;margin-top:5px}
-    .wave i{display:block;width:3px;height:var(--h,5px);background:#bce497;border-radius:3px}
-    .wave i:nth-child(3n+1){--h:7px}.wave i:nth-child(3n+2){--h:12px}.wave i:nth-child(4n+3){--h:16px}
-    .taskbar{display:flex;justify-content:center;gap:9px;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#0c1016ad;border:1px solid #ffffff20;border-radius:7px;padding:6px 14px}
-    .taskbar i{width:9px;height:9px;border-radius:2px;background:#cbd7d7a5}.taskbar i:nth-child(2){background:#b7d5bc}.taskbar i:nth-child(4){background:#92a5cc}
-    .art-caption{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);padding:11px 2px 0}
-    .strip{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
-    .strip div{padding:23px 25px;border-right:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;gap:13px;align-items:center}
-    .strip div:first-child{padding-left:0}.strip div:last-child{border:0;padding-right:0}
-    .dot{height:8px;width:8px;border:1px solid var(--accent);border-radius:50%;flex:none}
-    .strip strong{color:var(--ink);font-weight:600}
-    .section{padding:94px 0}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:35px}
-    h2{font-size:clamp(34px,4.2vw,55px);letter-spacing:-.06em;font-weight:620;line-height:1.07}
-    .section-head p{max-width:355px;font-size:15px}
-    .feature-grid{border:1px solid var(--line);border-radius:11px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel)}
-    .feature{min-height:217px;padding:25px 25px 27px;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .feature:nth-child(3n){border-right:0}.feature:nth-child(n+4){border-bottom:0}
-    .glyph{width:38px;height:38px;border:1px solid #50564a;border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:22px;line-height:1;margin-bottom:30px;font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
-    .feature h3{font-size:19px;letter-spacing:-.03em;font-weight:630;margin-bottom:6px}
-    .feature p{font-size:13px;line-height:1.6;max-width:250px}
-    .showcase{padding-top:0}
-    .looks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .look{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-    .look-art{height:auto;aspect-ratio:1.55;position:relative;isolation:isolate;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-    .look-art strong{font-size:clamp(20px,4vw,47px);font-weight:300;line-height:1.2;letter-spacing:-.055em}
-    .look-art small{font-size:9px;letter-spacing:.08em;opacity:.85}
-    .look-art.dark{background:linear-gradient(135deg,#101213,#3b4342)}
-    .look-art.dark::before{content:"";position:absolute;z-index:-1;width:72%;aspect-ratio:1;left:14%;top:28%;border-radius:50%;border:1px solid #a2a9a455;box-shadow:0 0 0 16px #c6c9c70f,0 0 0 32px #c6c9c70a}
-    .look-art.focus{background:#d1d6c7;color:#1d261e;align-items:flex-start;justify-content:space-between}
-    .focus .focus-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:7px;width:100%;align-items:stretch}
-    .focus-grid span{background:#f2f4ec9c;border:1px solid #7e83734d;border-radius:6px;font-size:10px;padding:9px;min-height:47px;display:flex;flex-direction:column;justify-content:space-between;color:#263024}.focus-grid b{font-size:13px;font-weight:600}
-    .look-art.night{background:radial-gradient(ellipse at 70% 90%,#484566,transparent 65%),linear-gradient(150deg,#15141e,#272345);align-items:flex-start;justify-content:space-between}
-    .night .big-album{width:40px;height:40px;border-radius:5px;background:linear-gradient(45deg,#b9a2be 0 24%,#515374 25% 50%,#d0c5ce 51% 60%,#282d47 61%);margin-bottom:5px}
-    .night .wave{height:31px;gap:4px}.night .wave i{width:4px}
-    .look-title{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;font-size:14px;font-weight:600}
-    .look-title span{font-size:11px;color:var(--muted);font-weight:400}
-    .caption{font-size:12px;color:var(--muted);margin-top:13px}
-    .download-area{border-top:1px solid var(--line);padding:80px 0 88px}
-    .download-card{border:1px solid #4b5340;border-radius:12px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:45px;background:linear-gradient(120deg,#1d231a,#17191b 53%);align-items:center}
-    .download-card h2{max-width:510px;margin:13px 0 15px}
-    .download-card .description{font-size:15px;max-width:425px}
-    .download-package{background:#111310;border:1px solid #3d4538;border-radius:9px;padding:22px}
-    .package-title{display:flex;gap:11px;align-items:center;margin-bottom:15px}
-    .package-icon{width:39px;height:39px;background:#242a20;border:1px solid #414b37;border-radius:7px;display:grid;place-items:center;color:var(--accent);font-size:19px}
-    .package-title strong{font-size:15px}
-    .package-title small{display:block;font-size:12px;color:var(--muted)}
-    .download-package .button{width:100%;margin:0 0 12px}
-    .download-package p{font-size:12px;line-height:1.55}
-    .install{display:grid;grid-template-columns:repeat(3,1fr);gap:27px;margin-top:29px}
-    .install p{font-size:13px;margin-top:6px}
-    .install strong{font-size:14px;color:var(--ink)}
-    .step{display:inline-block;color:var(--accent);font-size:12px;font-weight:700;margin-right:8px}
-    .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;border-top:1px solid var(--line);padding:76px 0}
-    .faq h2{margin:10px 0 16px}
-    .faq p{font-size:14px}
-    .faq-list{border-top:1px solid var(--line)}
-    details{border-bottom:1px solid var(--line)}
-    summary{cursor:pointer;padding:17px 27px 17px 0;font-size:15px;font-weight:600;list-style:none;position:relative}
-    summary::-webkit-details-marker{display:none}
-    summary::after{content:"+";position:absolute;right:3px;font-size:19px;top:13px;color:var(--muted);font-weight:400}
-    details[open] summary::after{content:"−"}
-    details p{padding:0 25px 17px 0;font-size:13px!important;line-height:1.7}
-    .inline-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-    .footer{background:#0d0e0f;border-top:1px solid var(--line);padding:41px 0 28px}
-    .footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;padding-bottom:29px}
-    .footer-main p{font-size:13px;margin-top:11px}
-    .foot-links{display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-    .legal{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid var(--line);padding:25px 0}
-    .legal h3{font-size:13px;margin-bottom:9px}
-    .legal p,.fine{font-size:12px;line-height:1.65;color:var(--muted)}
-    .fine{padding-top:15px;border-top:1px solid var(--line);display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}
-    @media(max-width:900px){.wrap{width:min(var(--max),calc(100% - 52px))}.hero{gap:30px;padding:70px 0 62px}.hero h1{font-size:clamp(45px,6vw,66px)}.hero .lead{font-size:15px}.nav-links{gap:16px}.feature{padding:22px;min-height:205px}.section{padding:70px 0}.showcase{padding-top:0}.download-card{gap:25px;padding:28px}.faq{gap:35px}}
-    @media(max-width:680px){.wrap{width:calc(100% - 36px)}.nav{min-height:65px;gap:12px;flex-wrap:wrap}.brand{font-size:17px;gap:7px}.mark{transform:scale(.85);transform-origin:left center;width:25px}.nav-links{display:none}.small-button{padding-inline:13px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:56px 0 44px;gap:35px}.hero h1{font-size:clamp(48px,12vw,64px);margin:15px 0 20px}.hero .lead{font-size:16px}.hero-art{width:100%}.actions{margin-top:24px}.desktop{aspect-ratio:1.42}.desk-card{padding:10px}.music{left:12px;bottom:36px;padding:8px;grid-template-columns:33px 1fr;gap:7px}.cover{width:33px;height:33px}.art-caption{font-size:10px}.strip{grid-template-columns:1fr}.strip div,.strip div:first-child,.strip div:last-child{padding:12px 0;border:0}.strip div+div{border-top:1px solid var(--line)}.section{padding:54px 0}.section-head{display:block;margin-bottom:22px}.section-head p{margin-top:12px}.feature-grid{grid-template-columns:1fr 1fr}.feature{min-height:188px;padding:18px}.feature:nth-child(3n){border-right:1px solid var(--line)}.feature:nth-child(2n){border-right:0}.feature:nth-child(n+4){border-bottom:1px solid var(--line)}.feature:nth-child(n+5){border-bottom:0}.glyph{margin-bottom:18px}.feature h3{font-size:17px}.feature p{font-size:12px}.showcase{padding-top:0}.looks{grid-template-columns:1fr;gap:13px}.look-art{aspect-ratio:1.85}.look-art strong{font-size:40px}.download-area{padding:52px 0}.download-card{grid-template-columns:1fr;gap:23px;padding:22px}.download-card h2{font-size:39px}.download-package{padding:17px}.install{grid-template-columns:1fr;gap:16px}.faq{grid-template-columns:1fr;gap:24px;padding:46px 0}.footer-main{flex-direction:column;gap:20px}.foot-links{gap:15px}.legal{grid-template-columns:1fr;gap:19px}.fine{font-size:11px}}
-    @media(max-width:360px){.wrap{width:calc(100% - 28px)}.actions .button{width:100%}.feature{padding:13px}.desktop-top{padding:10px 9px}.widgets{padding:10px;gap:8px}.desk-card{padding:7px}.desk-card strong{font-size:12px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}.button:hover{transform:none}}
-    @media print{body{background:white;color:black}.nav,.hero-art,.strip,.showcase,.download-package .button,.footer-main{display:none}.feature,.download-card,.download-package{background:white;border-color:#aaa}.wrap{width:100%}p,.micro,.caption,.eyebrow,.fine,.legal p{color:#333}.section,.hero,.download-area,.faq{padding:24px 0}.hero h1 span,.step{color:#333}}
-    .top{background:#101112e8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
-    html{scroll-padding-top:100px}
-    .hero{position:relative;isolation:isolate}.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 45%,#b0d67a12,transparent 65%)}
-    .screen{box-shadow:0 24px 65px #0008,0 0 45px #dcfb8b0b}.feature,.look{transition:background .2s,transform .2s,border-color .2s}.feature:hover{background:#222622}.look:hover{transform:translateY(-4px);border-color:#87966d}
-    .community{margin:0 0 70px;padding:38px;border:1px solid #45445e;border-radius:12px;background:radial-gradient(ellipse at 95% 10%,#34304f,#191a20 65%);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}.community h2{margin:12px 0}.community p{max-width:510px}.community-actions{display:flex;flex-direction:column;gap:10px}.discord-button{background:#5865f2;color:white}.discord-button:hover{background:#6975ff}
-    @media(max-width:680px){.community{grid-template-columns:1fr;padding:24px;margin-bottom:46px}.community h2{font-size:36px}.hero .actions .button{flex:1 1 170px}.top{position:static}html{scroll-padding-top:25px}}
-    @media(prefers-reduced-motion:reduce){.feature,.look{transition:none}.look:hover{transform:none}}
-  </style>
+  <style>:root{color-scheme:dark;--bg:#101011;--line:#2b2b2d;--ink:#f2f0ec;--dim:#a3a19c;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+a{color:inherit}img,video{display:block;width:100%;height:auto}h1,h2,h3,p,ul{margin:0}p,li{color:var(--dim)}a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.w{width:min(1180px,100% - 48px);margin-inline:auto}.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#111;padding:8px 14px}.skip:focus{top:12px}
+header{display:flex;align-items:center;gap:28px;min-height:68px}header b{letter-spacing:.22em;font-size:16px;margin-right:auto}header a{font-size:14px;color:var(--dim);text-decoration:none}header a:hover{color:var(--ink)}
+.hero{padding:44px 0 72px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.03em;font-weight:600;max-width:14ch}.hero p{max-width:54ch;font-size:18px;margin:18px 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{display:inline-block;padding:12px 20px;border-radius:5px;font-weight:600;font-size:15px;text-decoration:none;background:var(--ink);color:#111}.btn:hover{background:#fff}.btn.q{background:#262627;color:var(--ink)}.btn.q:hover{background:#333}.small{font-size:14px;color:var(--dim)}
+.film{margin-top:40px;border-radius:6px;overflow:hidden;background:#000}.film img{display:none}figcaption{font-size:14px;color:var(--dim);padding-top:9px}figure{margin:0}
+section{padding:64px 0;border-top:1px solid var(--line)}h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:600}h2+p{max-width:60ch;margin-top:12px}h3{font-size:17px;font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px;margin-top:32px}.shots img,.app img{border-radius:6px}.app{margin-top:32px}
+.list{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:32px}.list p{margin-top:5px;font-size:15px}
+ol{margin:26px 0 0;padding-left:20px;color:var(--dim)}ol+p{margin-top:14px}ol li{padding:4px 0 4px 6px}.two{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:600}details p{padding:0 0 17px;max-width:64ch}
+footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px}footer nav{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:24px}footer p{max-width:86ch;margin-top:12px;font-size:13px}
+@media(max-width:760px){header{gap:16px;flex-wrap:wrap;padding:14px 0}header b{width:100%}.shots,.two{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr;gap:24px}section{padding:48px 0}.hero{padding-top:24px}}
+@media(max-width:480px){.list{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.film video{display:none}.film img{display:block}}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <div class="wrap nav">
-      <a class="brand" href="#main" aria-label="VOID home"><span class="mark" aria-hidden="true"></span>VOID</a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a><a href="#setups">Setups</a><a href="#faq">FAQ</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Support</a>
-      </nav>
-      <a class="button button-primary small-button" href="#download">Get VOID <span aria-hidden="true">↗</span></a>
+  <header class="w"><b>VOID</b><a href="#new">New</a><a href="#app">The app</a><a href="#faq">Questions</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Support</a><a href="#download">Download</a></header>
+  <main id="main" class="w">
+    <div class="hero">
+      <h1>A desktop you want to look at.</h1>
+      <p>VOID puts moving wallpapers, widgets and your music behind your icons. Pick a finished setup, or build your own.</p>
+      <div class="btns"><a class="btn" href="https://github.com/VoidAppOfficial/void/releases/download/v1.6.0/VOID-1.6.0-setup.zip">Download VOID 1.6.0</a><a class="btn q" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join the Discord</a><span class="small">Free. Windows 10 and 11, 64-bit. 299 MB.</span></div>
+      <figure>
+        <div class="film"><video src="hero.mp4" poster="hero.webp" width="1280" height="720" autoplay muted loop playsinline aria-label="The Night Run setup: a wet sports car, neon streets and city lights, with a clock and music controls"></video><img src="hero.webp" width="1280" height="720" alt="The Night Run setup"></div>
+        <figcaption>Night Run, one of the four new edits. Photos by Mattia Righetti, Emre Karatas, Neal Kharawala, JINDONG H and Piotr Chrobot.</figcaption>
+      </figure>
     </div>
-  </header>
-  <main id="main">
-    <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title">
-        <div>
-          <div class="eyebrow">Desktop customization for Windows</div>
-          <h1 id="hero-title">Your desktop.<br><span>Without limits.</span></h1>
-          <p class="lead">Make your PC feel like yours. Build a personalized desktop with wallpapers, widgets, music displays and thoughtfully designed setups.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#download">Download for Windows <span class="arrow" aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="micro">Version 1.5.0 · Free to download · Optional donations</p>
-        </div>
-        <div class="hero-art">
-          <div class="screen" aria-hidden="true">
-            <div class="desktop">
-              <div class="desktop-top"><span class="mini-brand">VOID</span><span>PERSONAL WORKSPACE</span></div>
-              <div class="widgets">
-                <div class="clock"><div class="time">09:41</div><div class="date">MONDAY, DECEMBER 28</div></div>
-                <div class="desk-card"><div class="mini-label">FOCUS</div><strong>Deep work</strong><div class="calendar">25 minute session</div><div class="bar"></div></div>
-              </div>
-              <div class="music"><div class="cover"></div><div><div class="mini-label">NOW PLAYING</div><strong>Ambient mix</strong><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
-              <div class="taskbar"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <div class="art-caption"><span>Illustrative desktop concept</span><span>VOID / Personalize</span></div>
-        </div>
-      </section>
-      <div class="strip" aria-label="Product highlights">
-        <div><span class="dot" aria-hidden="true"></span><span><strong>Made for Windows</strong> — desktop personalization</span></div>
-        <div><span class="dot" aria-hidden="true"></span><span><strong>Your choice</strong> — create a setup that fits you</span></div>
-        <div><span class="dot" aria-hidden="true"></span><span><strong>No website account</strong> — download directly</span></div>
+    <section id="new">
+      <h2>New in 1.6.0</h2>
+      <p>Two car edits and two space edits, six new videos, 21 new photos and 16 new setups. Real photos and footage from photographers, NASA and NOAA, plus NASA’s black hole simulations.</p>
+      <div class="shots">
+        <figure><img src="singularity.webp" width="1280" height="720" loading="lazy" alt="The Singularity setup in VOID"><figcaption>Singularity. NASA simulation of a black hole.</figcaption></figure>
+        <figure><img src="emptylot.webp" width="1280" height="720" loading="lazy" alt="The Empty Lot setup in VOID"><figcaption>Empty Lot. Photo by Joey Banks.</figcaption></figure>
+        <figure><img src="huangpu.webp" width="1280" height="720" loading="lazy" alt="The Shanghai, Late setup in VOID"><figcaption>Shanghai, Late. Time-lapse by Tomtoom03.</figcaption></figure>
+        <figure><img src="purpleroom.webp" width="1280" height="720" loading="lazy" alt="The Purple Room setup in VOID"><figcaption>Purple Room. Photo by Redd Angelo.</figcaption></figure>
+        <figure><img src="spotted.webp" width="1280" height="720" loading="lazy" alt="The Do Not Disturb setup in VOID"><figcaption>Do Not Disturb. Photo by Gwen Weustink.</figcaption></figure>
+        <figure><img src="encore.webp" width="1280" height="720" loading="lazy" alt="The Encore setup in VOID"><figcaption>Encore. Photo by Raphael Schaller.</figcaption></figure>
       </div>
-      <section class="section" id="features" aria-labelledby="features-title">
-        <div class="section-head">
-          <h2 id="features-title">A desktop that<br>works for you.</h2>
-          <p>Customize the details that matter, whether your style is minimal, expressive or productivity-focused.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature"><span class="glyph" aria-hidden="true">◈</span><h3>Wallpapers</h3><p>Make your screen your own with custom backgrounds and animated looks.</p></article>
-          <article class="feature"><span class="glyph" aria-hidden="true">▦</span><h3>Widgets</h3><p>Build a workspace with clocks, dates, notes, habits and useful everyday displays.</p></article>
-          <article class="feature"><span class="glyph" aria-hidden="true">♫</span><h3>Music</h3><p>Give your desktop a soundtrack with media displays and music-inspired visuals.</p></article>
-          <article class="feature"><span class="glyph" aria-hidden="true">◐</span><h3>Personal style</h3><p>Fine-tune colors, typography and the look of your desktop to suit your taste.</p></article>
-          <article class="feature"><span class="glyph" aria-hidden="true">✳</span><h3>Desktop tools</h3><p>Bring convenient desktop utilities and shortcuts together in one experience.</p></article>
-          <article class="feature"><span class="glyph" aria-hidden="true">▱</span><h3>Setups</h3><p>Start from a designed preset and personalize it instead of starting from scratch.</p></article>
-        </div>
-      </section>
-      <section class="section showcase" id="setups" aria-labelledby="setups-title">
-        <div class="section-head"><h2 id="setups-title">Find your look.</h2><p>Three ideas for your next desktop. Make it quiet, productive or unmistakably yours.</p></div>
-        <div class="looks">
-          <article class="look"><div class="look-art dark" aria-hidden="true"><strong>09:41</strong><small>LESS, BUT BETTER.</small></div><div class="look-title">Monochrome <span>Minimal</span></div></article>
-          <article class="look"><div class="look-art focus" aria-hidden="true"><div><strong>Good morning.</strong><br><small>MONDAY / DESK</small></div><div class="focus-grid"><span>Today<b>3 priorities</b></span><span>Timer<b>25:00</b></span></div></div><div class="look-title">Studio <span>Productivity</span></div></article>
-          <article class="look"><div class="look-art night" aria-hidden="true"><div><strong>11:24</strong><br><small>AFTER HOURS</small></div><div class="big-album"></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="look-title">After hours <span>Ambient</span></div></article>
-        </div>
-        <p class="caption">Concept visuals, not screenshots of a released build. Available features and presets depend on the installed version.</p>
-      </section>
-      <section class="download-area" id="download" aria-labelledby="download-title">
-        <div class="download-card">
-          <div><div class="eyebrow">Get started</div><h2 id="download-title">Make it yours.</h2><p class="description">Download VOID for Windows and discover a more personal desktop. No website registration or payment is required.</p></div>
-          <div class="download-package">
-            <div class="package-title"><span class="package-icon" aria-hidden="true">↓</span><div><strong>VOID for Windows</strong><small>Version 1.5.0 · Setup ZIP · 186 MB</small></div></div>
-            <a class="button button-primary" href="https://github.com/VoidAppOfficial/void/releases/latest/download/VOID-1.5.0-setup.zip">Download installer <span class="arrow" aria-hidden="true">↓</span></a>
-            <p>Get the package only from VOID's official distribution page. Check the publisher and release details before running downloaded software.</p>
-          </div>
-        </div>
-        <div class="install" aria-label="Installation instructions">
-          <div><strong><span class="step">01</span>Download</strong><p>Save the setup ZIP to your Windows PC.</p></div>
-          <div><strong><span class="step">02</span>Extract &amp; verify</strong><p>Extract the ZIP and confirm that it is the official release.</p></div>
-          <div><strong><span class="step">03</span>Install &amp; personalize</strong><p>Run the included installer and follow its setup instructions.</p></div>
-        </div>
-      </section>
-      <section class="community" aria-labelledby="community-title">
-        <div><div class="eyebrow">The VOID community</div><h2 id="community-title">Make it yours. Share it.</h2><p>Show off your desktop, discover new setups, get help and share feedback directly with the developer.</p></div>
-        <div class="community-actions"><a class="button discord-button" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join the Discord ↗</a><a class="button button-outline" href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">Watch on YouTube ↗</a></div>
-      </section>
-      <section class="faq" id="faq" aria-labelledby="faq-title">
-        <div><h2 id="faq-title">Good to know.</h2><p>Questions or feedback? <a class="inline-link" href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Join Discord</a> or <a class="inline-link" href="mailto:adssssdf4@gmail.com">Contact VOID Software</a>.</p></div>
-        <div class="faq-list">
-          <details><summary>Is VOID free?</summary><p>VOID is offered as a free download. Donations through <a class="inline-link" href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a> are optional.</p></details>
-          <details><summary>Does this website require an account?</summary><p>No. There are no website registrations, sign-in forms or payment fields. External services you choose to visit have their own terms.</p></details>
-          <details><summary>What if Windows shows a security warning?</summary><p>Windows may warn about unsigned or unfamiliar installers. Verify the file's source and publisher before proceeding. If anything looks suspicious or your antivirus flags the file, stop and contact support.</p></details>
-          <details><summary>Will every feature work on my PC?</summary><p>Features and compatibility depend on your installed version, system configuration and any external services required. Some features, such as online media information, may depend on provider availability. Consult the release notes and application settings.</p></details>
-          <details><summary>Where can I find the licence and privacy policy?</summary><p>Read the current application licence, privacy policy and third-party notices included with the installation package and in the application. The website-specific privacy information is below.</p></details>
-          <details><summary>How can I support development?</summary><p>Share feedback, tell friends about VOID, or make an optional donation on <a class="inline-link" href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a>.</p></details>
-        </div>
-      </section>
-    </div>
+    </section>
+    <section id="app">
+      <h2>Everything in one window</h2>
+      <p>Click a wallpaper to see it large and moving with your own widgets on it. One more click puts it on your desktop.</p>
+      <div class="app"><img src="app.webp" width="1440" height="900" loading="lazy" alt="The Wallpapers page of VOID"></div>
+      <div class="list">
+        <div><h3>Wallpapers</h3><p>Real videos and photos, edits and live scenes, or your own pictures and videos.</p></div>
+        <div><h3>Widgets</h3><p>Clocks, music, lyrics, calendar, notes, timers, weather, system readings and more.</p></div>
+        <div><h3>Studio</h3><p>Move, turn and restyle everything, even right on the desktop.</p></div>
+        <div><h3>Cursors</h3><p>Animated and still sets. Your own cursor comes back when VOID closes.</p></div>
+        <div><h3>AFK screen</h3><p>Animated text art while you are away. It does not lock your PC.</p></div>
+        <div><h3>Tools</h3><p>Colour picker, copy text from the screen, pin on top, sleep timer and others. All off until you want them.</p></div>
+      </div>
+    </section>
+    <section id="download" class="two">
+      <div><h2>Download</h2><p>Version 1.6.0, setup ZIP, 299 MB.</p></div>
+      <div>
+        <a class="btn" href="https://github.com/VoidAppOfficial/void/releases/download/v1.6.0/VOID-1.6.0-setup.zip">Download the setup</a>
+        <ol><li>Extract the ZIP.</li><li>Open <b>VOID Setup</b> and choose a look. No administrator rights needed.</li><li>Updating? Run the new setup over the old one. Your setups stay.</li></ol>
+        <p class="small">VOID is not code-signed, so Windows may show a warning for an unknown app. Only download it here or from <a href="https://github.com/VoidAppOfficial/void/releases" rel="noreferrer">the GitHub releases</a>.</p>
+      </div>
+    </section>
+    <section id="faq" class="two">
+      <h2>Questions</h2>
+      <div>
+        <details><summary>Is it really free?</summary><p>Yes, with nothing locked. If you like it you can leave a tip on <a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a>. Tips are voluntary and unlock nothing.</p></details>
+        <details><summary>Do I need an account, and what goes online?</summary><p>No account. VOID only goes online for lyrics and the weather, and only after you switch them on. The privacy policy is in the app and in the setup.</p></details>
+        <details><summary>Will it slow down my games?</summary><p>Wallpapers pause while a full-screen app is open, and you can lower the frame rate and quality in Settings.</p></details>
+        <details><summary>How do I get my normal desktop back?</summary><p>Exit VOID from the tray, by the clock. Your Windows wallpaper is still there underneath. To remove VOID, uninstall it in Windows Settings.</p></details>
+        <details><summary>How do updates work?</summary><p>You choose. New versions are posted here and in the Discord, and you run the new setup when you want it.</p></details>
+        <details><summary>Something does not work</summary><p>Ask in <a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">the Discord</a> or write to <a href="mailto:adssssdf4@gmail.com">adssssdf4@gmail.com</a>.</p></details>
+      </div>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-main">
-        <div><a class="brand" href="#main" aria-label="VOID home"><span class="mark" aria-hidden="true"></span>VOID</a><p>Your desktop. Without limits.</p></div>
-        <nav class="foot-links" aria-label="Footer navigation"><a href="#download">Download</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://github.com/VoidAppOfficial/void/releases/latest" rel="noreferrer">Releases</a><a href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">YouTube</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Donate</a><a href="mailto:adssssdf4@gmail.com">Contact</a><a href="#privacy">Privacy</a></nav>
-      </div>
-      <div class="legal">
-        <section id="privacy"><h3>Website privacy</h3><p>This page does not use tracking scripts, analytics, cookies, account forms or browser storage. GitHub Pages and services linked from this page may process technical or other data under their own privacy policies. If you email support, your message and email address are received by the email provider and VOID Software. See the application privacy policy for information about the installed app.</p></section>
-        <section id="copyright"><h3>Copyright &amp; licensing</h3><p>Copyright © 2026 VOID Software. All rights reserved in proprietary material, subject to applicable law and licence terms. Third-party and open-source components remain subject to their respective licences. VOID is independent and is not affiliated with Microsoft. For the software licence and notices, refer to the documents accompanying the release.</p></section>
-      </div>
-      <div class="fine"><span>VOID Software · United States of America</span><a href="#main">Back to top ↑</a></div>
-    </div>
-  </footer>
+  <footer><div class="w">
+    <nav><a href="https://github.com/VoidAppOfficial/void/releases" rel="noreferrer">Releases</a><a href="https://discord.gg/uR6vUfGrNK" rel="noreferrer">Discord</a><a href="https://www.youtube.com/@VoidAppOfficial" rel="noreferrer">YouTube</a><a href="https://ko-fi.com/voidsoftware" rel="noreferrer">Ko-fi</a><a href="mailto:adssssdf4@gmail.com">Contact</a></nav>
+    <p id="privacy">This page has no scripts, cookies or analytics. GitHub hosts it and may process technical data under its own privacy policy. If you write an e-mail, it is only used to answer you.</p>
+    <p id="copyright">Copyright © 2026 VOID Software. Photos and videos are public domain or CC0; the full list of credits is in the app under About. Car names and badges belong to their makers. NASA, NOAA and the photographers do not endorse VOID. VOID is not affiliated with Microsoft.</p>
+  </div></footer>
 </body>
 </html>
